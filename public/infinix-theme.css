@@ -1,0 +1,42 @@
+/* INFINIXSCORE navy theme. Sport photographs and their animation are unchanged. */
+:root{
+ --bg:#0b1320!important;--navy:#0b1320!important;--paper:#111d2b!important;
+ --ink:#edf5ff!important;--line:#293b50!important;--muted:#9aadc3!important;
+ --green:#17bd89!important;--green-dark:#12a579!important;--blue:#16aae5!important;
+ --yellow:#26afe7!important;--md-accent:#29b2e8!important;--md-accent-soft:#16aae522!important;
+ --md-surface:#111d2b!important;--md-surface-raised:#172638!important;
+ --md-stroke:#293b50!important;--md-text:#edf5ff!important;--md-subtle:#a0b1c5!important;
+ --md-focus:#30b9ee!important;--md-surface-0:#0b1320!important;--md-surface-1:#111d2b!important;
+ --md-surface-2:#172638!important;--md-border:#293b50!important;--md-copy:#edf5ff!important;
+ --md-copy-muted:#a0b1c5!important;--md-blue:#16aae5!important;
+}
+body{background-color:#0b1320}
+.topbar{background-color:#0b1320!important;border-color:#233447!important}
+.panel,.league-card,.right-col .widget,.date-strip,.side-card,.sidebar,.side-nav,
+.community-view,.prediction-tracker,.betting-slip-card,.league-browser,.league-schedule-head,
+.quick-link-view,.helper-panel,.modal,.modal-content,.match-centre-panel{
+ background-color:#111d2b!important;border-color:#293b50!important;
+}
+.league-heading,.match-row,.fixture-row,.widget-row,.slip-ticket-row,.slip-saved,
+.community-side-card,.community-hero,.news-hero,.news-card,.prediction-panel,
+.date-strip,.helper-head,.modal-tabs,.slip-coupon-review{
+ border-color:#293b50!important;
+}
+.match-row,.fixture-row,.standings-row,.slip-leg,.slip-coupon-row{
+ background-color:#172638!important;
+}
+.match-row:hover,.fixture-row:hover,.side-item:hover,.top-league-item:hover{
+ background-color:#203248!important;
+}
+.side-item.selected,.side-item.active,.top-league-item.active,.top-league-item.selected,
+.sport-tab.active,.sport-tab[aria-selected="true"],.match-scope-option[aria-pressed="true"],
+.nav-button.selected,.filter-pill.active{
+ background-color:#12374a!important;color:#62cbf3!important;border-color:#2089b3!important;
+}
+.primary-button,.helper-launch,.outline-btn:hover,.watch-action,.slip-primary,
+.sport-switcher button[aria-selected="true"]{
+ background-color:#20ade5!important;color:#071522!important;border-color:#20ade5!important;
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline-color:#35b9ee!important;
+}

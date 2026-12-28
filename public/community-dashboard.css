@@ -1,0 +1,66 @@
+.community-view.open{animation:communityEnter .22s ease-out}
+@keyframes communityEnter{from{opacity:.7;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.community-hero{background:radial-gradient(ellipse at 88% 10%,#279cce 0%,transparent 42%),linear-gradient(120deg,#1a1d24,#16202a)!important;border-color:#343943!important;padding:clamp(18px,3vw,30px)!important}
+.community-hero h2{font-size:clamp(24px,3vw,34px)!important;letter-spacing:-.02em}
+.community-hero p{font-size:13px!important;line-height:1.6;max-width:470px}
+.community-online{background:#252a2d!important;color:#dce4e7!important}
+.community-online span{background:#54ce8b!important;box-shadow:0 0 0 4px #54ce8b1e}
+.community-tabs{gap:7px!important;border-bottom:1px solid #2b3039;padding-bottom:9px}
+.community-tab{font-size:12px!important;padding:10px 15px!important}
+.community-tab.active{background:#49b9e9!important;color:#151e27!important;border-color:#49b9e9!important}
+.community-composer,.community-post,.chat-panel,.community-side-card{background:#171b22!important;border-color:#2c3440!important;border-radius:14px!important}
+.community-composer{padding:16px!important}
+.community-composer textarea{min-height:98px!important;line-height:1.55}
+.composer-top input,.post-title-input,.community-composer textarea,.chat-form input,.reply-form input{background:#10151c!important;border-color:#343d4b!important}
+.composer-top input:focus,.post-title-input:focus,.community-composer textarea:focus,.chat-form input:focus,.reply-form input:focus{border-color:#3aaada!important;box-shadow:0 0 0 3px #3aaada20}
+.composer-bottom{display:grid!important;grid-template-columns:auto minmax(120px,1fr) auto auto;align-items:center!important}
+.community-topic-label,.community-char-count{font-size:10px;color:#909caf}
+.composer-bottom select,.community-feed-tools select,.community-feed-tools input{background:#111720!important;border:1px solid #343d4b!important;border-radius:9px!important;color:#e5edf9!important;padding:10px!important;font-size:11px}
+.post-submit{background:#49b9e9!important;color:#151e27!important;padding:10px 14px!important}
+.post-submit:hover{background:#61c6f2!important}
+.community-feed-tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:14px 0 12px;min-width:0;width:100%;box-sizing:border-box}
+.community-feed-tools>div{display:grid;gap:4px;flex:1 1 180px;min-width:0}
+.community-feed-tools>div strong{font-size:16px;color:#f1f4f8}
+.community-feed-tools>div span{font-size:10px;color:#96a1b2}
+.community-feed-tools input{flex:1 1 210px;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.community-feed-tools select{flex:0 1 auto;min-width:130px;max-width:100%;box-sizing:border-box}
+.community-post{padding:16px!important}
+.post-meta{font-size:11px!important;flex-wrap:wrap}
+.post-meta time{color:#8894a7}
+.post-topic{background:#302919;border-radius:999px;padding:5px 8px;font-size:10px!important;color:#66c9f3!important}
+.community-post h3{font-size:19px!important;line-height:1.35;margin:14px 0 7px!important}
+.community-post p{font-size:13px!important;line-height:1.7;color:#c0cad7!important}
+.post-actions{border-color:#2c3440!important;padding-top:10px!important}
+.post-action{font-size:12px!important}
+.post-action[aria-pressed=true]{color:#ff8290!important}
+.post-reply-count{font-size:11px;color:#98a5b6}
+.community-replies{margin-top:8px}
+.community-replies summary{list-style:none;display:inline-flex;align-items:center;gap:7px;border:1px solid #333d4a;border-radius:8px;padding:8px 11px;color:#c7d1df;font-size:11px;font-weight:700;cursor:pointer}
+.community-replies summary::-webkit-details-marker{display:none}
+.community-replies[open] summary{color:#66c9f3;border-color:#66572e}
+.reply-list{margin:10px 0 0!important;border-left:2px solid #279cce!important}
+.reply-item{display:grid;gap:4px;font-size:12px!important;line-height:1.5}
+.reply-item span{color:#c5cfdb}
+.reply-form button{background:#2a3442!important;color:#f1f4f8!important;border:1px solid #3a4657!important;border-radius:8px!important;padding:0 13px!important}
+.community-aside{position:sticky;top:86px}
+.community-side-card{padding:15px!important}
+.community-side-title{color:#5bc3f0!important}
+.community-local-note{font-size:10px!important;padding:10px 4px!important}
+.chat-room-bar{padding-bottom:12px!important}
+.room-chip.active{background:#49b9e9!important;border-color:#49b9e9!important;color:#151e27!important}
+.chat-panel{min-height:400px;display:flex;flex-direction:column}
+.chat-heading{padding:14px 16px!important;background:#1c222c;border-color:#303946!important}
+.chat-heading strong{font-size:14px!important}
+.chat-heading span{font-size:10px!important;color:#93a0b2!important}
+.chat-messages{min-height:280px;max-height:460px;display:flex;flex-direction:column;gap:10px!important;padding:16px!important}
+.chat-bubble{max-width:min(82%,520px);border:1px solid #323b49;border-radius:5px 13px 13px 13px!important;background:#222a35!important;padding:10px 12px!important}
+.chat-bubble.mine{align-self:flex-end;background:#352e1d!important;border-color:#574a2a!important}
+.chat-author{color:#5bc3f0!important;font-size:11px!important}
+.chat-text{font-size:13px!important;line-height:1.55}
+.chat-time{font-size:9px!important;color:#9ca8b8!important}
+.chat-form{display:flex;align-items:center;gap:8px;padding:12px!important;border-top:1px solid #303946!important}
+.community-empty,.chat-empty{display:flex;flex-direction:column;gap:6px;padding:26px 18px!important;text-align:center;color:#9ba8ba!important;background:#151b24;border:1px dashed #354052;border-radius:13px;font-size:12px;line-height:1.55}
+.community-empty strong,.chat-empty strong{font-size:15px;color:#edf3fc}
+.community-view :focus-visible{outline:2px solid #4fbeed;outline-offset:2px}
+@media(max-width:850px){.community-layout{grid-template-columns:minmax(0,1fr)!important}.community-aside{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.community-local-note{grid-column:1/-1}}
+@media(max-width:600px){.community-feed-tools{gap:8px}.community-feed-tools>div,.community-feed-tools input{flex:1 1 100%}.community-feed-tools select{flex:1 1 calc(50% - 4px);min-width:0}.composer-bottom{grid-template-columns:auto minmax(0,1fr)!important}.composer-bottom .community-char-count{justify-self:end}.composer-bottom .post-submit{grid-column:1/-1}.community-aside{grid-template-columns:1fr}.community-local-note{grid-column:auto}.chat-form{flex-wrap:wrap}.chat-form input{flex:1 1 100%}.community-hero{align-items:flex-start!important;flex-direction:column}.post-meta time{font-size:10px}}
