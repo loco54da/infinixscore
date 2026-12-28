@@ -1,0 +1,19 @@
+/* Mobile typography for INFINIXSCORE */
+@media (max-width: 680px) {
+  body, button, input, select, textarea {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+  }
+  body { font-size: 15px; -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+  .fixture-team-name { font-size: clamp(13px, 3.6vw, 16px) !important; font-weight: 700 !important; line-height: 1.25; }
+  .fixture-team-score, .fixture-kickoff, .date-current { font-variant-numeric: tabular-nums; font-weight: 800 !important; }
+  .fixture-kickoff { font-size: 12px !important; }
+  .fixture-date { font-size: 10px !important; letter-spacing: .025em; }
+  .league-heading .league-name { font-size: 17px !important; font-weight: 800 !important; line-height: 1.25; }
+  .league-heading .league-sub { font-size: 12px !important; }
+  .date-current, .page-title { font-weight: 800 !important; }
+  .mobile-nav button { font-size: 11px !important; font-weight: 650 !important; letter-spacing: 0; }
+  .sport-switcher button, .outline-btn, .filter-pill { font-size: 13px !important; font-weight: 700 !important; }
+  .widget-title, .widget-title h2, .side-card h2, .betting-slip-view h2 { font-size: 17px !important; font-weight: 750 !important; line-height: 1.3; }
+  .helper-panel, .betting-slip-view, .community-view, .quick-link-view, .match-centre-panel { line-height: 1.5; }
+  input, textarea, select { font-size: 16px !important; }
+}
