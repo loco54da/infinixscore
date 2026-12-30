@@ -101,5 +101,29 @@
     if(e.target.matches('[data-mv-period]')) {period=e.target.value;selected='';refresh('summary');}
     if(e.target.matches('[data-mv-player]')) {player=e.target.value;selected='';refresh('summary');}
   });
-  window.InfinixMatchVisuals={lineups,shotMap};
+  function lastPlay(d,m) {
+    if (m.status !== 'live') return '';
+    const raw=d && d.summary || {};
+    const events=[raw.commentary,raw.keyEvents,raw.plays].flatMap(arr).filter(x=>x && (x.text || x.shortText));
+    const value=x=>(Number(x.period && x.period.number)||0)*100000+(Number(x.clock && x.clock.value)||0);
+    const last=events.sort((a,b)=>value(b)-value(a))[0];
+    if (!last) return '';
+    return '<section class="mv-last-play"><small>Latest match update · '+esc(last.clock && last.clock.displayValue || '')+'</small><b>'+esc(last.type && last.type.text || 'Match event')+'</b><p>'+esc(last.text || last.shortText)+'</p></section>';
+  }
+  window.InfinixMatchVisuals={lineups,shotMap,lastPlay};
+  setInterval(async()=>{
+    if (typeof activeSport === 'undefined' || activeSport !== 'soccer' || typeof activeModalMatch === 'undefined' || !activeModalMatch || activeModalMatch.status!=='live') return;
+    const m=activeModalMatch, modal=document.querySelector('#matchModal');
+    if (!modal || !modal.classList.contains('open') || !/^[A-Za-z0-9_.-]+$/.test(m.leagueId || '')) return;
+    try {
+      const r=await fetch(espnProxyUrl('site/v2/sports/soccer/'+encodeURIComponent(m.leagueId)+'/summary',{event:String(m.eventId)}));
+      if(!r.ok) return;
+      const summary=await r.json();
+      if(activeModalMatch!==m || !modal.classList.contains('open')) return;
+      const old=matchDetailsCache.get(m.eventId) || {};
+      matchDetailsCache.set(m.eventId,{...old,summary});
+      const tab=document.querySelector('.modal-tabs button.active')?.dataset.tab;
+      if(['summary','lineups','stats'].includes(tab)) window.renderModalTab(tab,m);
+    } catch {}
+  },60000);
 })();

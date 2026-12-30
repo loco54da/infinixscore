@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import vm from "node:vm";
 const window = {};
 vm.runInNewContext(readFileSync(new URL("../public/match-visuals.js",import.meta.url),"utf8"), {
-  window, document:{addEventListener(){}}
+  window, setInterval(){}, document:{addEventListener(){}}
 });
 const visual=window.InfinixMatchVisuals;
 const match={eventId:"1",home:"Home",away:"Away",homeTeamId:"1",awayTeamId:"2"};
