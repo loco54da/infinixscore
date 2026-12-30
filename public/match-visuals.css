@@ -1,0 +1,25 @@
+.mv-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.mv-tabs button, .mv-selects select { border:1px solid #354a60; border-radius:999px; background:#172638; color:#eaf4ff; padding:8px 13px; font:700 12px inherit; cursor:pointer; }
+.mv-tabs button[aria-pressed="true"] { background:#20ade5; color:#071522; border-color:#20ade5; }
+.mv-selects { display:flex; flex-wrap:wrap; gap:12px; margin:12px 0; }
+.mv-selects label { display:flex; align-items:center; gap:6px; color:#afc1d4; font-size:12px; }
+.mv-pitch { position:relative; overflow:hidden; border-radius:12px; background:repeating-linear-gradient(90deg,#347d43 0%,#347d43 10%,#3d8b4a 10%,#3d8b4a 20%); border:1px solid #6ca573; }
+.mv-vertical { aspect-ratio: .75; max-width:440px; margin:12px auto; background:repeating-linear-gradient(0deg,#347d43 0%,#347d43 10%,#3d8b4a 10%,#3d8b4a 20%); }
+.mv-horizontal { aspect-ratio:140 / 90; margin:12px 0; }
+.mv-field { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; stroke:#d9f1d9; stroke-width:0.65; opacity:.85; }
+.mv-player { position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:2px; max-width:24%; color:white; text-shadow:0 1px 3px #14251b; }
+.mv-player b { display:grid; place-items:center; width:29px; height:29px; border-radius:50%; border:2px solid white; background:#133b62; font-size:13px; }
+.mv-player span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; font-weight:700; background:#163b26a8; border-radius:4px; padding:2px 3px; }
+.mv-formation-title { text-align:center; font-weight:800; color:#eaf5ff; }
+.mv-roster { margin-top:12px; color:#d5e4f4; font-size:13px; }
+.mv-roster summary { cursor:pointer; font-weight:700; }
+.mv-roster li { padding:4px; }
+.mv-roster small { color:#aabbd0; }
+.mv-dot { position:absolute; transform:translate(-50%,-50%); width:15px; height:15px; padding:0; border:2px solid white; border-radius:50%; background:#e55364; cursor:pointer; box-shadow:0 1px 4px #172a1b; }
+.mv-dot.goal { background:#19ad65; width:19px; height:19px; }
+.mv-dot.saved { background:#3589e8; }
+.mv-dot.blocked { background:#e9ab35; }
+.mv-dot:focus-visible { outline:3px solid #fff; outline-offset:2px; z-index:2; }
+.mv-shot-detail { padding:12px; background:#172638; border-radius:9px; color:#eaf5ff; }
+.mv-shot-detail p { margin:5px 0 0; font-size:13px; }
+@media(max-width:680px) { .mv-player b { width:24px; height:24px; font-size:11px; } .mv-player span { font-size:9px; } }
