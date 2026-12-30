@@ -187,6 +187,7 @@ button,a{ -webkit-tap-highlight-color:transparent }button{font-family:Roboto,Ari
 <style>.brand .infinixscore-logo{display:block;width:190px;height:auto;max-width:42vw;object-fit:contain}.brand:has(.infinixscore-logo){gap:0}</style><style>.brand .infinixscore-logo{width:210px;height:60px;max-width:42vw;object-fit:cover;object-position:center;display:block;border-radius:5px}</style><link rel="stylesheet" href="infinix-theme.css"><style>.brand-home{color:inherit;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}.brand-home:focus-visible{outline:2px solid #30b9ee;outline-offset:4px;border-radius:5px}</style>
 <link rel="stylesheet" href="mobile-typography.css">
 <link rel="stylesheet" href="mobile-matches.css">
+<link rel="stylesheet" href="watch-providers.css">
 </head>
 <body>
 <div class="sport-backdrop" id="sportBackdrop" aria-hidden="true"><div class="sport-backdrop-slide" id="sportBackdropA"></div><div class="sport-backdrop-slide" id="sportBackdropB"></div><div class="sport-backdrop-scrim"></div></div>
@@ -445,7 +446,7 @@ function detailRecentCard(name,rows){return `<section class="match-centre-sectio
 function detailStatsTable(summary,m){let teams=summary?.boxscore?.teams||[],home=teams.find(t=>String(t.team?.id||'')===String(m.homeTeamId))||teams[0],away=teams.find(t=>String(t.team?.id||'')===String(m.awayTeamId))||teams[1],hs=home?.statistics||[],as=away?.statistics||[],keys=[...new Set([...hs,...as].map(x=>x.name||x.label||x.displayName).filter(Boolean))];if(!keys.length)return '<div class="match-centre-placeholder">Match statistics will appear here when the feed provides them.</div>';return `<table class="match-centre-table"><thead><tr><th>${esc(m.home)}</th><th>Team statistic</th><th>${esc(m.away)}</th></tr></thead><tbody>${keys.map(k=>{let a=hs.find(x=>(x.name||x.label||x.displayName)===k),b=as.find(x=>(x.name||x.label||x.displayName)===k);return `<tr><td>${esc(a?.displayValue??a?.value??'–')}</td><th>${esc(a?.label||a?.displayName||b?.label||b?.displayName||k)}</th><td>${esc(b?.displayValue??b?.value??'–')}</td></tr>`}).join('')}</tbody></table>`}
 function detailBroadcasts(summary){let arr=x=>Array.isArray(x)?x:x&&typeof x==='object'?[x]:[],comps=arr(summary?.header?.competitions),raw=[...arr(summary?.broadcasts),...comps.flatMap(c=>[...arr(c.broadcasts),...arr(c.geoBroadcasts)])],names=raw.flatMap(x=>arr(x.names).length?arr(x.names):arr(x.market?.names).length?arr(x.market.names):[x.name||x.shortName]).filter(Boolean);return [...new Set(names)].join(', ')||'Broadcast information unavailable'}
 function renderModalTab(tab,m=activeModalMatch||matches.find(x=>x.home===$('#modalHome').textContent)||leagueScheduleMatches.find(x=>x.home===$('#modalHome').textContent)){if(!m)return;let d=matchDetailsCache.get(m.eventId)||{},status=m.status==='live'?'In progress':m.status==='finished'?'Full time':'Scheduled',picked=matchdayPredictions[m.eventId]||'',predictionUI=m.status==='upcoming'?`<section class="prediction-panel"><div class="prediction-title"><strong>Match prediction</strong><span>Who do you think will win?</span></div><div class="prediction-options"><button type="button" class="prediction-option ${picked==='home'?'selected':''}" aria-pressed="${picked==='home'}" data-prediction-pick="home">${esc(m.home)}</button><button type="button" class="prediction-option ${picked==='draw'?'selected':''}" aria-pressed="${picked==='draw'}" data-prediction-pick="draw">Draw</button><button type="button" class="prediction-option ${picked==='away'?'selected':''}" aria-pressed="${picked==='away'}" data-prediction-pick="away">${esc(m.away)}</button></div>${picked?`<p class="prediction-saved">Your pick is saved on this device.</p>`:''}</section>`:'';if(tab==='watch')$('#modalBody').innerHTML=youtubeWatchPanel(m);else if(tab==='commentary'){$('#modalBody').innerHTML=`<section class="match-centre-section"><h3>Game information</h3><div class="match-centre-info"><div><small>Kick-off</small><b>${esc(m.dateLabel)} · ${esc(m.min)}</b></div><div><small>Status</small><b>${status}</b></div><div><small>Stadium</small><b>${esc(m.venue||'Venue information unavailable')}</b></div><div><small>Location</small><b>${esc(m.venueLocation||'Location unavailable')}</b></div><div class="match-centre-wide"><small>Where to watch</small><b>${esc(detailBroadcasts(d.summary))}</b></div></div></section>${predictionUI}<div class="match-centre-grid">${detailLeaderCard('Top scorers',detailLeaders(d.leaders||d.summary,'goals|scor'))}${detailLeaderCard('Most assists',detailLeaders(d.leaders||d.summary,'assist'))}<section class="match-centre-section match-centre-wide"><h3>${esc(m.league)} standings</h3>${renderDetailStandings(d.standings,m)}</section>${detailRecentCard(m.home,detailScheduleRows(d.homeSchedule,m.homeTeamId,m.home))}${detailRecentCard(m.away,detailScheduleRows(d.awaySchedule,m.awayTeamId,m.away))}</div>`}else if(tab==='stats')$('#modalBody').innerHTML=`<section class="match-centre-section"><h3>Team stats</h3>${detailStatsTable(d.summary,m)}</section>`;else if(tab==='standings')$('#modalBody').innerHTML=`<section class="match-centre-section"><h3>${esc(m.league)} standings</h3>${renderDetailStandings(d.standings,m)}</section>`;else if(tab==='form')$('#modalBody').innerHTML=`<div class="match-centre-grid">${detailRecentCard(m.home,detailScheduleRows(d.homeSchedule,m.homeTeamId,m.home))}${detailRecentCard(m.away,detailScheduleRows(d.awaySchedule,m.awayTeamId,m.away))}</div>`}
-function youtubeWatchPanel(m){
+function youtubeStreamPanel(m){
 let entry=youtubeVideoCache.get(m.eventId),items=entry&&entry.videos||[],selected=entry&&entry.selected;
 if(entry&&entry.state==='loading')return '<section class="watch-panel"><h3>YouTube live search</h3><p>Looking for an active, embeddable YouTube stream…</p><button class="watch-action" disabled>Searching YouTube</button></section>';
 if(entry&&entry.state==='unconfigured')return '<section class="watch-panel"><h3>YouTube search unavailable</h3><p>The site administrator can enable YouTube search in the Cloudflare project settings.</p></section>';
@@ -457,6 +458,25 @@ return '<section class="watch-panel"><h3>'+(items.length?'YouTube live streams':
 }
 return '<section class="watch-panel"><h3>Watch inside INFINIXSCORE</h3><p>Search YouTube for an active, embeddable '+esc(m.league)+' stream of '+esc(m.home)+' vs '+esc(m.away)+'.</p><button class="watch-action" data-watch-check>Find YouTube live stream</button><p class="watch-meta">Each new search uses one YouTube Data API search call. Results are briefly cached; streams depend on the uploader and match rights.</p></section>'
 }
+function officialWatchOptions(m){
+  const summary=matchDetailsCache.get(m.eventId)?.summary;
+  const names=detailBroadcasts(summary);
+  const providers=[
+    {match:/\bsky sports\b/i,name:'Sky Sports',url:'https://www.skysports.com/watch/sport-on-sky'},
+    {match:/\btnt sports\b/i,name:'TNT Sports',url:'https://www.tntsports.co.uk/'},
+    {match:/\b(?:super ?sport|dstv)\b/i,name:'SuperSport / DStv',url:'https://www.dstv.com/'},
+    {match:/\b(?:bein sports|bein)\b/i,name:'beIN SPORTS',url:'https://www.bein.com/en/tv-guide/'},
+    {match:/\bespn\b/i,name:'ESPN',url:'https://www.espn.com/watch/'},
+    {match:/\bpeacock\b/i,name:'Peacock',url:'https://www.peacocktv.com/'},
+    {match:/\bparamount\+?/i,name:'Paramount+',url:'https://www.paramountplus.com/'},
+    {match:/\b(?:nbc|usa network)\b/i,name:'NBC Sports',url:'https://www.nbcsports.com/'}
+  ];
+  const found=providers.filter(p=>p.match.test(names));
+  const links=found.map(p=>'<a class="watch-provider" href="'+p.url+'" target="_blank" rel="noopener noreferrer"><span><b>'+esc(p.name)+'</b><small>Official broadcaster website</small></span><span aria-hidden="true">↗</span></a>').join('');
+  const label=names==='Broadcast information unavailable'?'No broadcaster information is currently available.':('Listed broadcasters: '+esc(names));
+  return '<section class="watch-panel watch-official"><h3>Where to watch</h3><p>'+label+'</p>'+(links?'<div class="watch-provider-list">'+links+'</div>':'')+'<p class="watch-meta">Coverage varies by country. Check the broadcaster’s schedule and subscription requirements. In-app playback requires an authorized embeddable stream.</p></section>';
+}
+function youtubeWatchPanel(m){return officialWatchOptions(m)+youtubeStreamPanel(m)}
 async function checkYouTubeVideo(m=activeModalMatch){
 if(!m)return;youtubeVideoCache.set(m.eventId,{state:'loading'});renderModalTab('watch',m);
 try{

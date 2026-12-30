@@ -1,0 +1,7 @@
+ .watch-official { margin-bottom: 12px; }
+.watch-provider-list { display:grid; gap:8px; margin:12px 0; }
+.watch-provider { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid #30465c; border-radius:10px; color:#eaf5ff; background:#142638; text-decoration:none; }
+.watch-provider:hover, .watch-provider:focus-visible { background:#1c344b; }
+.watch-provider b, .watch-provider small { display:block; }
+.watch-provider small { margin-top:3px; color:#aabdd1; font-size:12px; }
+.watch-provider > span:last-child { color:#59c8f5; font-size:20px; }
